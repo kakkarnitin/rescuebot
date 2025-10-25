@@ -2,6 +2,8 @@
 
 An AI-powered rescue specialist chatbot built with Node.js and vanilla JavaScript. RescueBot provides expert guidance on emergency response, survival techniques, rescue operations, and safety protocols.
 
+![RescueBot Logo](public/logo.svg)
+
 ## 🚨 Features
 
 - **Emergency Response**: Search and rescue operations, crisis management
@@ -15,6 +17,75 @@ An AI-powered rescue specialist chatbot built with Node.js and vanilla JavaScrip
 ## ⚠️ Important Disclaimer
 
 **RescueBot is for educational and informational purposes only. In actual life-threatening emergencies, always call 911 or your local emergency services immediately. This bot should not replace professional medical advice or emergency response services.**
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js (version 14 or higher)
+- npm or yarn
+- A GitHub Models API token
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/rescuebot.git
+   cd rescuebot
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables:**
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Edit `.env` and add your GitHub Models token:
+   ```env
+   GITHUB_MODELS_TOKEN=your_github_token_here
+   PORT=3000
+   NODE_ENV=development
+   ```
+
+4. **Start the application:**
+   ```bash
+   # Development mode (with auto-restart)
+   npm run dev
+   
+   # Production mode
+   npm start
+   ```
+
+5. **Open your browser:**
+   Navigate to `http://localhost:3000`
+
+## 🔑 Getting a GitHub Models Token
+
+1. Visit [GitHub Models](https://github.com/marketplace/models)
+2. Sign up or sign in to your GitHub account
+3. Follow the authentication process
+4. Generate your API token
+5. Add it to your `.env` file
+
+## 📋 Usage
+
+### Emergency & Rescue Consultation
+
+- Ask about emergency response procedures
+- Get guidance on survival techniques and wilderness skills
+- Learn about first aid and medical emergency procedures
+- Understand safety protocols for various situations
+- Get advice on rescue equipment and techniques
+- Use the "New Chat" button to start fresh consultations
+
+**Example Topics:**
+- "What should I do if someone is having a heart attack?"
+- "How to build an emergency shelter in cold weather?"
+- "Steps for water rescue procedures"
+- "How to signal for help in the wilderness?"
 
 ## Setup
 
@@ -81,14 +152,17 @@ You need a GitHub Models token to use the AI features. You can get one by:
 ## Project Structure
 
 ```
-ChatApp-NodeJS/
+rescuebot/
 ├── server.js              # Main Express server
 ├── routes/                # API route handlers
 │   └── chat.js            # Chat endpoints
 ├── public/                # Static frontend files
 │   ├── index.html         # Main HTML page
+│   ├── logo.svg           # RescueBot logo
 │   ├── css/               # Stylesheets
 │   └── js/                # Client-side JavaScript
+├── .env.example           # Environment variables template
+├── .gitignore             # Git ignore rules (protects secrets)
 └── README.md              # This file
 ```
 
@@ -97,6 +171,29 @@ ChatApp-NodeJS/
 - `POST /api/chat/message` - Send chat messages
 - `POST /api/chat/reset` - Reset conversation
 
+## 🔒 Security
+
+- **Environment Variables**: Sensitive data like API tokens are stored in `.env` file
+- **Git Security**: `.env` file is excluded from version control via `.gitignore`
+- **No Hardcoded Secrets**: All sensitive configuration is externalized
+- **CORS Protection**: Cross-origin requests are properly managed
+
+## 🚀 Deployment
+
+### Heroku Deployment
+
+1. Install Heroku CLI
+2. Create a new app: `heroku create your-rescuebot-app`
+3. Set environment variables: `heroku config:set GITHUB_MODELS_TOKEN=your_token`
+4. Deploy: `git push heroku main`
+
+### Vercel Deployment
+
+1. Install Vercel CLI: `npm i -g vercel`
+2. Run: `vercel`
+3. Set environment variables in Vercel dashboard
+4. Your bot will be live!
+
 ## Dependencies
 
 ### Backend
@@ -104,11 +201,32 @@ ChatApp-NodeJS/
 - openai: OpenAI API client
 - cors: Cross-origin resource sharing
 - dotenv: Environment variable management
+- body-parser: Request parsing middleware
 
 ### Frontend
 - Vanilla JavaScript (no framework dependencies)
 - CSS with responsive design
+- Custom SVG logo and animations
 
-## License
+## 🤝 Contributing
 
-This project maintains the same license as the original version.
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/new-feature`
+3. Commit changes: `git commit -m 'Add new feature'`
+4. Push to branch: `git push origin feature/new-feature`
+5. Submit a pull request
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 🆘 Support
+
+For issues or questions:
+- Open an issue on GitHub
+- Check existing documentation
+- Review the emergency disclaimer above
+
+---
+
+**Remember: In real emergencies, always contact professional emergency services first! 🚨**
